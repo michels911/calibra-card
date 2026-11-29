@@ -9,55 +9,57 @@
  * MIT License
  */
 
-const CARD_VERSION = "0.9.0";
+const CARD_VERSION = "0.9.0-mike3";   // local edit: indoor temp in header, setpoint row in radiators
 
 // Entity defaults: the thermiagenesis entity ids. Anything else (power meter, price, the
 // valve, the water heater) is site specific and only shown when configured.
-const TG = "diplomat_inverter_duo";
+const TG = "";
 const DEFAULT_ENTITIES = {
-  outdoor: `sensor.${TG}_outdoor_temperature`,
-  demand: `sensor.${TG}_first_prioritised_demand`,
-  compressor_running: `binary_sensor.${TG}_compressor_control_signal`,
-  compressor_pct: `sensor.${TG}_compressor_speed_percent`,
-  compressor_rpm: `sensor.${TG}_compressor_speed_rpm`,
-  gear: `sensor.${TG}_compressor_current_gear`,
-  gears_available: `sensor.${TG}_compressor_available_gears`,
-  gear_max_heat: `number.${TG}_maximum_allowed_gear_in_heating`,
-  gear_max_tap: `number.${TG}_maximum_allowed_gear_in_tap_water`,
-  gear_min_tap: `number.${TG}_minimum_allowed_gear_in_tap_water`,
-  compressor_blocked: `sensor.${TG}_compressor_temporarily_blocked`,
-  brine_in: `sensor.${TG}_brine_in_temperature`,
-  brine_out: `sensor.${TG}_brine_out_temperature`,
-  brine_pump: `sensor.${TG}_brine_circulation_pump_speed`,
-  condenser_pump: `sensor.${TG}_condenser_circulation_pump_speed`,
-  condenser_in: `sensor.${TG}_condenser_in_temperature`,
-  condenser_out: `sensor.${TG}_condenser_out_temperature`,
-  tank_top: `sensor.${TG}_tap_water_top_temperature`,
-  tank_bottom: `sensor.${TG}_tap_water_lower_temperature`,
-  tap_start: `number.${TG}_start_temperature_tap_water`,
-  tap_stop: `number.${TG}_stop_temperature_tap_water`,
-  heating_season_active: `binary_sensor.${TG}_heating_season_active`,
-  heating_season_stop: `number.${TG}_heating_season_stop_temperature`,
-  integral: `sensor.${TG}_heating_season_integral_value`,
-  alarm: `binary_sensor.${TG}_sum_alarm`,
-  high_pressure: `sensor.${TG}_high_pressure_side`,
-  low_pressure: `sensor.${TG}_low_pressure_side`,
-  bubble_point: `sensor.${TG}_bubble_point`,
-  dew_point: `sensor.${TG}_dew_point`,
-  compressor_hours: `sensor.${TG}_compressor_operating_hours`,
-  tap_water_hours: `sensor.${TG}_tap_water_operating_hours`,
-  gear_min_heat: `number.${TG}_minimum_allowed_gear_in_heating`,
-  phase_alarm: `binary_sensor.${TG}_power_input_phase_detection_alarm`,
+  outdoor: `sensor.outdoor_temperature`,
+  // Room temperature in the header; only drawn when the entity exists. Override with entities: room:
+  room: `sensor.room_temperature`,
+  demand: `sensor.first_prioritised_demand`,
+  compressor_running: `binary_sensor.compressor_control_signal`,
+  compressor_pct: `sensor.compressor_speed_percent`,
+  compressor_rpm: `sensor.compressor_speed_rpm`,
+  gear: `sensor.compressor_current_gear`,
+  gears_available: `sensor.compressor_available_gears`,
+  gear_max_heat: `number.maximum_allowed_gear_in_heating`,
+  gear_max_tap: `number.maximum_allowed_gear_in_tap_water`,
+  gear_min_tap: `number.minimum_allowed_gear_in_tap_water`,
+  compressor_blocked: `sensor.compressor_temporarily_blocked`,
+  brine_in: `sensor.brine_in_temperature`,
+  brine_out: `sensor.brine_out_temperature`,
+  brine_pump: `sensor.brine_circulation_pump_speed`,
+  condenser_pump: `sensor.condenser_circulation_pump_speed`,
+  condenser_in: `sensor.condenser_in_temperature`,
+  condenser_out: `sensor.condenser_out_temperature`,
+  tank_top: `sensor.tap_water_top_temperature`,
+  tank_bottom: `sensor.tap_water_lower_temperature`,
+  tap_start: `number.start_temperature_tap_water`,
+  tap_stop: `number.stop_temperature_tap_water`,
+  heating_season_active: `binary_sensor.heating_season_active`,
+  heating_season_stop: `number.heating_season_stop_temperature`,
+  integral: `sensor.heating_season_integral_value`,
+  alarm: `binary_sensor.sum_alarm`,
+  high_pressure: `sensor.high_pressure_side`,
+  low_pressure: `sensor.low_pressure_side`,
+  bubble_point: `sensor.bubble_point`,
+  dew_point: `sensor.dew_point`,
+  compressor_hours: `sensor.compressor_operating_hours`,
+  tap_water_hours: `sensor.tap_water_operating_hours`,
+  gear_min_heat: `number.minimum_allowed_gear_in_heating`,
+  phase_alarm: `binary_sensor.power_input_phase_detection_alarm`,
   // thermiagenesis 1.1 and later. All of these are disabled by default there, and each is
   // only drawn when its entity exists. Power and energy are the pump's own estimate; no
   // electric meter module is needed.
-  heat_output: `sensor.${TG}_heat_output_power`,
-  consumed_power: `sensor.${TG}_consumed_electrical_power`,
-  cop_day: `sensor.${TG}_reported_cop`,
-  source_energy: `sensor.${TG}_energy_from_natural_source`,
-  supply_setpoint: `sensor.${TG}_system_supply_line_calculated_set_point`,
-  superheat: `sensor.${TG}_superheat_temperature`,
-  subcooling: `sensor.${TG}_sub_cooling_temperature`,
+  heat_output: `sensor.heat_output_power`,
+  consumed_power: `sensor.consumed_electrical_power`,
+  cop_day: `sensor.reported_cop`,
+  source_energy: `sensor.energy_from_natural_source`,
+  supply_setpoint: `sensor.system_supply_line_calculated_set_point`,
+  superheat: `sensor.superheat_temperature`,
+  subcooling: `sensor.sub_cooling_temperature`,
 };
 
 const COLORS = {
@@ -75,7 +77,7 @@ const T = {
     stopped: "Står still", brinePump: "Brinepump", condPump: "Kondensorpump", immersion: "Intern elpatron", immersionShort: "Elpatron",
     off: "av", on: "på", circuit: "Kylkrets ›", radiators: "Radiatorer", supply: "Fram", ret: "Retur", floor: "Golvvärme", floorShort: "Golv", floorOn: "går", floorOff: "står",
     valve: "Ventil →", toHeat: "värme", toTap: "varmvatten", heater: "Beredare", heaterSub: "Egen termostat",
-    heaterIdle: "vilar", heaterOn: "värmer", taps: "Kranar", outdoor: "Ute", power: "Effekt nu", price: "Elpris",
+    heaterIdle: "vilar", heaterOn: "värmer", taps: "Kranar", outdoor: "Ute", room: "Inne", power: "Effekt nu", price: "Elpris", setpointRow: "Börvärde",
     heatStopOn: (t) => `Värmestopp på${t}`, heatStopOff: (t) => `Värmestopp av${t}`, limit: (t) => ` (${t})`,
     pumpToday: "Värmepump el idag", heaterToday: "Beredare idag", brineMin: "Lägsta brine idag", immHours: "Intern elpatron, totalt",
     heatNow: "Värme ut nu", copDay: "COP, senaste dygnet", sourceDay: "Borrhål, senaste dygnet",
@@ -103,7 +105,7 @@ const T = {
     stopped: "Stopped", brinePump: "Brine pump", condPump: "Condenser pump", immersion: "Immersion heater", immersionShort: "Immersion",
     off: "off", on: "on", circuit: "Refrigerant ›", radiators: "Radiators", supply: "Supply", ret: "Return", floor: "Floor heating", floorShort: "Floor", floorOn: "running", floorOff: "stopped",
     valve: "Valve →", toHeat: "heating", toTap: "hot water", heater: "Water heater", heaterSub: "Own thermostat",
-    heaterIdle: "idle", heaterOn: "heating", taps: "Taps", outdoor: "Outdoor", power: "Power", price: "Price",
+    heaterIdle: "idle", heaterOn: "heating", taps: "Taps", outdoor: "Outdoor", room: "Indoor", power: "Power", price: "Price", setpointRow: "Setpoint",
     heatStopOn: (t) => `Heating stop on${t}`, heatStopOff: (t) => `Heating stop off${t}`, limit: (t) => ` (${t})`,
     pumpToday: "Heat pump today", heaterToday: "Water heater today", brineMin: "Lowest brine today", immHours: "Immersion heater, total",
     heatNow: "Heat output", copDay: "COP, last day", sourceDay: "Borehole, last day",
@@ -333,6 +335,7 @@ class CalibraCard extends HTMLElement {
     return {
       chip, why, tone,
       outdoor: fmt(outdoor, 1, "°C", lang),
+      room: e.room ? fmt(n("room"), 1, "°C", lang) : null,
       power: e.power ? fmtPower(num(hass, e.power), lang) : pumpKw !== null ? fmtPower(pumpKw * 1000, lang) : null,
       powerEntity,
       price: e.price ? `${fmt(num(hass, e.price), 2, "", lang)} ${hass?.states?.[e.price]?.attributes?.unit_of_measurement || ""}`.trim() : null,
@@ -347,7 +350,7 @@ class CalibraCard extends HTMLElement {
       immersion: e.immersion ? this._immersionModel(immersion) : null,
       supply: heatOn || heatStop ? fmt(n("condenser_out"), 1, "°", lang) : fmt(n("condenser_out"), 1, "°", lang),
       ret: fmt(n("condenser_in"), 1, "°", lang),
-      supplySet: n("supply_setpoint") !== null ? t.setpoint(fmt(n("supply_setpoint"), 1, "°", lang)) : null,
+      supplySet: e.supply_setpoint ? fmt(n("supply_setpoint"), 1, "°", lang) : null,
       heatDt: n("condenser_out") !== null && n("condenser_in") !== null ? fmt(n("condenser_out") - n("condenser_in"), 1, "", lang) : "–",
       // The pump row says whether it runs; the power sensor, when configured, opens on tap.
       floor: e.floor_pump ? (() => { const on = isOn(hass, e.floor_pump); return { on, text: on ? t.floorOn : t.floorOff }; })() : null,
@@ -552,18 +555,29 @@ class CalibraCard extends HTMLElement {
 
   <g class="${m.heatOn || m.heatStop ? "" : "dim"}">
     <rect x="560" y="52" width="152" height="118" rx="12" class="box"/>
-    ${txt(572, 72, t.radiators, "lbl")}
-    ${txt(572, 94, t.supply, "sm")}${m.supplySet ? txt(694 - 7.4 * m.supply.length, 94, m.supplySet, "xs muted opt", e.supply_setpoint, "end") : ""}${txt(700, 94, m.supply, "val", e.condenser_out, "end")}
-    ${txt(572, 114, t.ret, "sm")}${txt(700, 114, m.ret, "val", e.condenser_in, "end")}
-    ${m.floor ? `${txt(700, 72, `ΔT ${m.heatDt}`, "lbl opt", "", "end")}
+    ${(() => {
+      // With a setpoint the rows sit closer together to make room for it; the compact layout
+      // has larger text and keeps the original three rows.
+      // Setpoint row between supply and return; the compact layout has larger text, so wider spacing
+      const sp = !!m.supplySet;
+      const [yT, yS, yP, yR, yF] = !sp ? [72, 94, null, 114, 132] : this._compact ? [72, 96, 120, 144, 164] : [70, 88, 105, 122, 138];
+      return `${txt(572, yT, t.radiators, "lbl")}
+    ${txt(572, yS, t.supply, "sm")}${txt(700, yS, m.supply, "val", e.condenser_out, "end")}
+    ${sp ? `${txt(572, yP, t.setpointRow, "sm")}${txt(700, yP, m.supplySet, "val", e.supply_setpoint, "end")}` : ""}
+    ${txt(572, yR, t.ret, "sm")}${txt(700, yR, m.ret, "val", e.condenser_in, "end")}
+    ${m.floor ? `${txt(700, yT, `ΔT ${m.heatDt}`, "lbl opt", "", "end")}
     <g class="pump" data-entity="${esc(e.floor_pump)}">
-      <circle cx="579" cy="128" r="7" class="pumpbg"/>
-      <circle cx="579" cy="128" r="7" fill="none" stroke="${m.floor.on ? COLORS.heat : "var(--calibra-seg, rgba(127, 127, 127, 0.28))"}" stroke-width="2.5"/>
-      <g class="${m.floor.on ? "spin" : ""}"><path d="M576 125l6 3-6 3z" fill="${m.floor.on ? COLORS.heat : "var(--calibra-idle, #c9cdd2)"}"/></g>
+      <circle cx="579" cy="${yF - 4}" r="7" class="pumpbg"/>
+      <circle cx="579" cy="${yF - 4}" r="7" fill="none" stroke="${m.floor.on ? COLORS.heat : "var(--calibra-seg, rgba(127, 127, 127, 0.28))"}" stroke-width="2.5"/>
+      <g class="${m.floor.on ? "spin" : ""}"><path d="M576 ${yF - 7}l6 3-6 3z" fill="${m.floor.on ? COLORS.heat : "var(--calibra-idle, #c9cdd2)"}"/></g>
     </g>
-    ${txt(592, 132, t.floor, "sm full")}${txt(592, 133, t.floorShort, "sm short")}${txt(700, 132, m.floor.text, "val", e.floor_pump_power || e.floor_pump, "end")}` : txt(572, 132, `ΔT ${m.heatDt}`, "lbl opt")}
+    ${txt(592, yF, t.floor, "sm full")}${txt(592, yF + 1, t.floorShort, "sm short")}${txt(700, yF, m.floor.text, "val", e.floor_pump_power || e.floor_pump, "end")}` : txt(572, yF, `ΔT ${m.heatDt}`, "lbl opt")}`;
+    })()}
   </g>
-  ${m.seasonKnown ? `<g class="season" data-entity="${esc(e.heating_season_stop)}">${m.integral ? `<title>${esc(m.integral)}</title>` : ""}<rect x="568" y="140" width="136" height="20" rx="10" class="pill ${m.heatStop ? "stop" : ""}"/>${txt(636, 154, (m.heatStop ? t.heatStopOn : t.heatStopOff)(m.stopLimit), `xs ${m.heatStop ? "stoptxt strong" : ""}`, "", "middle")}</g>` : ""}
+  ${m.seasonKnown ? (() => {
+    const py = m.supplySet ? 145 : 140;
+    return `<g class="season" data-entity="${esc(e.heating_season_stop)}">${m.integral ? `<title>${esc(m.integral)}</title>` : ""}<rect x="568" y="${py}" width="136" height="${py === 145 ? 18 : 20}" rx="9" class="pill ${m.heatStop ? "stop" : ""}"/>${txt(636, py + 13, (m.heatStop ? t.heatStopOn : t.heatStopOff)(m.stopLimit), `xs ${m.heatStop ? "stoptxt strong" : ""}`, "", "middle")}</g>`;
+  })() : ""}
 
   <g class="tank" data-action="tank" tabindex="0" role="button" aria-label="${esc(t.tankOpen)}">
     <rect x="470" y="180" width="72" height="140" rx="28" fill="url(#${tankId})" stroke="var(--divider-color, #c9cdd2)" class="tankbody"/>
@@ -600,8 +614,8 @@ class CalibraCard extends HTMLElement {
       `<div class="stat"${ent ? ` data-entity="${esc(ent)}"` : ""}><div class="lbl">${esc(label)}</div><div class="v">${esc(value)}</div></div>`;
     const head = [
       [t.outdoor, m.outdoor, e.outdoor],
+      [t.room, m.room, e.room],
       [t.power, m.power, m.powerEntity],
-      [t.price, m.price, e.price],
     ].filter((x) => x[1] !== null).map(([l, v, ent]) => `<div class="hstat" data-entity="${esc(ent)}"><div class="lbl">${esc(l)}</div><div class="v">${esc(v)}</div></div>`).join("");
 
     let body;
@@ -954,7 +968,7 @@ class CalibraSignatureCard extends HTMLElement {
   static getStubConfig() {
     return {
       energy: "sensor.heat_pump_energy",
-      temperature: `sensor.${TG}_outdoor_temperature`,
+      temperature: `sensor.outdoor_temperature`,
       start: "2025-10-01",
       periods: [{ name: "Gammal pump", end: "2026-06-15" }, { name: "Ny pump", start: "2026-09-25" }],
     };
@@ -1242,27 +1256,27 @@ svg.plot { cursor: ew-resize; touch-action: pan-y; outline: none; border-radius:
 svg.plot.kbd:focus-visible { box-shadow: 0 0 0 2px var(--primary-color); }
 `;
 
-if (!customElements.get("calibra-signature-card")) {
-  customElements.define("calibra-signature-card", CalibraSignatureCard);
+if (!customElements.get("calibra-signature-card-mike")) {
+  customElements.define("calibra-signature-card-mike", CalibraSignatureCard);
   window.customCards = window.customCards || [];
   window.customCards.push({
-    type: "calibra-signature-card",
+    type: "calibra-signature-card-mike",
     name: "Calibra Signature Card",
     description: "Energy signature: daily kWh against outdoor temperature, compared between periods (e.g. old vs new heat pump).",
     documentationURL: "https://github.com/JanJoh/calibra-card",
   });
 }
 
-if (!customElements.get("calibra-card")) {
-  customElements.define("calibra-card", CalibraCard);
+if (!customElements.get("calibra-card-mike")) {
+  customElements.define("calibra-card-mike", CalibraCard);
   window.customCards = window.customCards || [];
   window.customCards.push({
-    type: "calibra-card",
-    name: "Calibra Card",
+    type: "calibra-card-mike",
+    name: "Calibra Card (Mike)",
     description: "Thermia Calibra ground source heat pump: borehole, compressor, diverting valve, tank and water heater.",
     documentationURL: "https://github.com/JanJoh/calibra-card",
   });
-  console.info(`%c CALIBRA-CARD %c ${CARD_VERSION} `, "color:#fff;background:#d9622b;font-weight:600", "color:#d9622b;background:#fff");
+  console.info(`%c CALIBRA-CARD-MIKE %c ${CARD_VERSION} `, "color:#fff;background:#d9622b;font-weight:600", "color:#d9622b;background:#fff");
 }
 
 if (typeof module !== "undefined" && module.exports) {
