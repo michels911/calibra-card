@@ -1,5 +1,11 @@
 # Changelog
 
+
+## 0.9.0-mike2 
+Modified for my dashboard and configuration.
+${TG}_ for sensors did not work  as my sensors do not have a Heatpump name in them
+Also modified the view. Not all changes made with help of AI. I am not a real programmer although i understand and can wrote basic code (mainly python)
+
 ## 0.9.0 — 2026-11-26
 
 For the sensors added in thermiagenesis 1.1. They are disabled by default there; the card draws each one it finds and nothing changes without them.
