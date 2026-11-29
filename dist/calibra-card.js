@@ -13,7 +13,7 @@ const CARD_VERSION = "0.9.0-mike3";   // local edit: indoor temp in header, setp
 
 // Entity defaults: the thermiagenesis entity ids. Anything else (power meter, price, the
 // valve, the water heater) is site specific and only shown when configured.
-const TG = "";
+const TG = "";  // This did not work for me as the original name still resulted in ${TG}_ in the sensor name
 const DEFAULT_ENTITIES = {
   outdoor: `sensor.outdoor_temperature`,
   // Room temperature in the header; only drawn when the entity exists. Override with entities: room:
